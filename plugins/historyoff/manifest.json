@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "historyoff",
+  "version": "1.2",
+  "description": "自动清除浏览历史，保护隐私，无痕访问站点。",
+  "permissions": [
+    "history",
+    "storage",
+    "webNavigation"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

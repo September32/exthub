@@ -1,0 +1,11 @@
+{
+  "name": "exthub",
+  "version": "1.0.0",
+  "description": "Cloudflare Workers 自托管浏览器扩展发布中心",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "deploy": "node scripts/build.mjs && wrangler deploy",
+    "preview": "node scripts/build.mjs && wrangler dev"
+  }
+}

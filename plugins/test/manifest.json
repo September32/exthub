@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "test",
+  "version": "1.1.0",
+  "description": "占位测试插件，用于验证构建与发布流程。",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

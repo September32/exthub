@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>historyoff - 隐私保护</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="card">
+    <header>
+      <div class="logo-container">
+        <img src="../icons/icon48.png" alt="logo" class="logo">
+        <div class="title-group">
+          <h1>historyoff</h1>
+          <p class="subtitle">无痕浏览伴侣</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="control-group">
+        <div class="control-item">
+          <div class="info">
+            <span class="label">隐私保护状态</span>
+            <span class="description">开启后新历史将被自动清除</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="enableToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="control-item">
+          <div class="info">
+            <span class="label">清除延时</span>
+            <span class="description">访问后等待多少毫秒清除</span>
+          </div>
+          <div class="input-with-unit">
+            <input type="number" id="delayInput" min="0" max="10000" step="100" placeholder="0">
+            <span class="unit">ms</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="action-group">
+        <button id="clearAllBtn" class="btn btn-danger">
+          <span class="icon">🗑️</span>
+          清除全部历史记录
+        </button>
+      </section>
+    </main>
+
+    <footer>
+      <p>保护您的隐私，深藏功与名。</p>
+    </footer>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
