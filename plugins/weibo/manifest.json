@@ -20,7 +20,6 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "微博同步",
     "default_icon": {
       "16": "icons/weibo-16.png",
       "32": "icons/weibo-32.png",
