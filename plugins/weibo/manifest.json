@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "weibosync",
+  "version": "0.6.2",
+  "description": "同步微博到自建镜像站，支持在插件内直接发布到 Worker，也支持 weibo.com 发帖时自动同步。",
+  "icons": {
+    "16": "icons/weibo-16.png",
+    "32": "icons/weibo-32.png",
+    "48": "icons/weibo-48.png",
+    "128": "icons/weibo-128.png"
+  },
+  "permissions": ["storage", "tabs", "cookies", "alarms"],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "host_permissions": ["https://weibo.com/*", "https://www.weibo.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "微博同步",
+    "default_icon": {
+      "16": "icons/weibo-16.png",
+      "32": "icons/weibo-32.png",
+      "48": "icons/weibo-48.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://weibo.com/*", "https://www.weibo.com/*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": ["https://weibo.com/*", "https://www.weibo.com/*"],
+      "js": ["runtime.js", "content.js"],
+      "run_at": "document_start",
+      "world": "ISOLATED",
+      "all_frames": false
+    }
+  ]
+}

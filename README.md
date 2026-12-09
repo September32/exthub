@@ -1,6 +1,6 @@
 # exthub - 浏览器扩展管理
 
-自托管的 `Chrome` / `Edge` 插件中心，服务端基于 `Cloudflare Workers`，构建产物以静态资源形式随 Worker 一起发布。
+自托管的 `Chrome` / `Edge` 插件中心，服务部署在 `Cloudflare Workers` 上。
 
 由于 `Chrome` 已经不支持个人通过 `crx` 方式安装插件，本项目改为通过压缩包分发：用户下载并解压插件包，在开发者模式下加载即可。`Chrome` 同样禁止了本地解压插件的自动升级，升级时下载新版本覆盖旧目录即可。
 
@@ -56,10 +56,7 @@ wrangler login
 
 - 每个插件对应 `plugins/` 下的一个目录，目录名即插件标识（用于 zip 文件名和 URL）
 - 目录中必须包含 `manifest.json`，其中 `name`、`version`、`description` 会被构建脚本读取
-- 打包时会包含以下文件/目录：
-  - 文件：`manifest.json`、`background.js`、`popup.html/js/css`、`options.html/js/css`
-  - 目录：`icons/`、`popup/`、`options/`、`_locales/`、`assets/`
-- 打包时会跳过 `.svg` 文件，图标请以 `png` 形式提供
+- 打包时会递归包含插件目录中的所有文件和子目录，便于插件使用自定义脚本、页面和资源
 - 新增插件：在 `plugins/` 下创建目录并放入插件代码即可，重新构建后自动出现在下载页
 
 ## 发布新版本

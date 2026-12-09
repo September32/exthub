@@ -26,49 +26,21 @@ function copyDirRecursive(src, dst) {
     if (entry.isDirectory()) {
       fs.mkdirSync(dstPath, { recursive: true });
       copyDirRecursive(srcPath, dstPath);
-    } else if (entry.isFile() && !entry.name.endsWith('.svg')) {
+    } else if (entry.isFile()) {
       fs.copyFileSync(srcPath, dstPath);
-    }
-  }
-}
-
-function copyPluginFiles(pluginDir, tempDir) {
-  const files = [
-    'manifest.json',
-    'background.js',
-    'popup.html',
-    'popup.js',
-    'popup.css',
-    'options.html',
-    'options.js',
-    'options.css',
-  ];
-  for (const file of files) {
-    const src = path.join(pluginDir, file);
-    if (fs.existsSync(src)) {
-      fs.copyFileSync(src, path.join(tempDir, file));
-    }
-  }
-
-  const dirs = ['icons', 'popup', 'options', '_locales', 'assets'];
-  for (const dir of dirs) {
-    const src = path.join(pluginDir, dir);
-    if (fs.existsSync(src) && fs.statSync(src).isDirectory()) {
-      const dst = path.join(tempDir, dir);
-      fs.mkdirSync(dst, { recursive: true });
-      copyDirRecursive(src, dst);
     }
   }
 }
 
 function zipDir(sourceDir, destPath) {
   if (process.platform === 'win32') {
+    const quote = (value) => `'${value.replace(/'/g, "''")}'`;
     execSync(
-      `powershell -Command "Compress-Archive -Path '${path.join(sourceDir, '*')}' -DestinationPath '${destPath}' -Force"`,
+      `powershell -NoProfile -Command "Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::CreateFromDirectory(${quote(sourceDir)}, ${quote(destPath)})"`,
       { stdio: 'inherit' }
     );
   } else {
-    execSync(`cd "${sourceDir}" && zip -r "${destPath}" . -x "*.svg"`, {
+    execSync(`cd "${sourceDir}" && zip -r "${destPath}" .`, {
       stdio: 'inherit',
     });
   }
@@ -88,7 +60,7 @@ function buildPlugin(pluginDir) {
     const key = manifest.name.replace(/\s+/g, '');
     const version = manifest.version;
 
-    copyPluginFiles(pluginDir, tempDir);
+    copyDirRecursive(pluginDir, tempDir);
 
     const zipName = `${key}-${version}.zip`;
     const zipLatest = `${key}-latest.zip`;

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "historyoff",
-  "version": "1.2",
+  "version": "1.2.0",
   "description": "自动清除浏览历史，保护隐私，无痕访问站点。",
   "permissions": [
     "history",
