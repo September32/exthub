@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "silent",
+  "version": "1.0.0",
+  "description": "清理社交网站的广告等干扰内容，加宽内容显示，让阅读更加专注，支持微博与 X。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://weibo.com/*",
+    "https://www.weibo.com/*",
+    "https://x.com/*",
+    "https://twitter.com/*"
+  ],
+  "action": {
+    "default_title": "silent",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://weibo.com/*", "https://www.weibo.com/*"],
+      "css": ["sites/weibo/clean.css"],
+      "js": ["sites/weibo/content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "css": ["sites/x/clean.css"],
+      "js": ["sites/x/content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}

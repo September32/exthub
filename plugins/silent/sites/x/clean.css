@@ -1,0 +1,75 @@
+/* X: 净化 x.com 网页布局（仅布局层，不碰推文卡片内部） */
+
+html:not(.wm-clean-off) {
+  --wm-nav-width: 275px;
+  --wm-feed-max-width: 600px;
+  --wm-page-offset: 0px;
+}
+
+/* 隐藏右侧栏 */
+html:not(.wm-clean-off) [data-testid="sidebarColumn"] {
+  display: none !important;
+}
+
+/* 外层容器：清除 X 自带的宽度限制与居中，改由 JS 精确计算 */
+html:not(.wm-clean-off) [data-wm-shell] {
+  justify-content: flex-start !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 左侧导航：固定宽度，整体右移形成左侧留白 */
+html:not(.wm-clean-off) [data-wm-header] {
+  flex: 0 0 var(--wm-nav-width) !important;
+  width: var(--wm-nav-width) !important;
+  min-width: var(--wm-nav-width) !important;
+  max-width: var(--wm-nav-width) !important;
+  margin-left: var(--wm-page-offset) !important;
+  margin-right: 0 !important;
+}
+
+/* 导航内部的悬浮层跟随布局偏移 */
+html:not(.wm-clean-off) [data-wm-nav] {
+  left: var(--wm-page-offset) !important;
+  right: auto !important;
+}
+
+/* 主内容区：占满导航右侧的剩余空间 */
+html:not(.wm-clean-off) [data-wm-main] {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  max-width: var(--wm-feed-max-width) !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html:not(.wm-clean-off) [data-wm-main] > div,
+html:not(.wm-clean-off) [data-wm-center],
+html:not(.wm-clean-off) [data-wm-center] > div {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* 解除 X 内部对信息流的窄宽度限制（由 JS 逐层识别后标记） */
+html:not(.wm-clean-off) [data-wm-wide] {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* 时间线容器兜底，避免 JS 漏标 */
+html:not(.wm-clean-off) [data-wm-center] [aria-label*="Timeline"],
+html:not(.wm-clean-off) [data-wm-center] [aria-label*="时间线"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* 推广 / 广告 */
+html:not(.wm-clean-off) article[data-testid="tweet"]:has([data-testid="placementTracking"]) {
+  display: none !important;
+}

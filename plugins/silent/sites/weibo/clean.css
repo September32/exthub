@@ -1,0 +1,59 @@
+/* Weibo: 净化微博网页布局（仅布局层，不碰卡片内部） */
+
+html:not(.wm-clean-off) {
+  --wm-feed-max-width: 960px;
+  --wm-page-max-width: calc(var(--wm-feed-max-width) + 220px);
+}
+
+/* 隐藏右侧栏 */
+html:not(.wm-clean-off) [class*="rightSide"],
+html:not(.wm-clean-off) [data-wm-center] main[class*="_wrap_"] > [class*="_side_"] {
+  display: none !important;
+}
+
+/* 隐藏回到顶部 */
+html:not(.wm-clean-off) [class*="BackTop"],
+html:not(.wm-clean-off) [class*="ToTop"],
+html:not(.wm-clean-off) [class*="ScrollTop"],
+html:not(.wm-clean-off) [action-type="goTop"] {
+  display: none !important;
+}
+
+/* 布局加宽（依赖 JS 标记的 data 属性） */
+html:not(.wm-clean-off) [data-wm-layout] {
+  max-width: var(--wm-page-max-width) !important;
+  width: 100% !important;
+}
+
+html:not(.wm-clean-off) [data-wm-center] {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  max-width: var(--wm-feed-max-width) !important;
+  min-width: 0 !important;
+}
+
+html:not(.wm-clean-off) [data-wm-center] > main[class*="_wrap_"] {
+  width: 100% !important;
+  max-width: var(--wm-feed-max-width) !important;
+}
+
+html:not(.wm-clean-off) [data-wm-center] main[class*="_wrap_"] > [class*="_full_"] {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  max-width: var(--wm-feed-max-width) !important;
+  min-width: 0 !important;
+}
+
+html:not(.wm-clean-off) [data-wm-center] [class*="_full_"] > .vue-recycle-scroller,
+html:not(.wm-clean-off) [data-wm-center] [class*="_full_"] > .wbpro-tab2 {
+  width: 100% !important;
+  max-width: var(--wm-feed-max-width) !important;
+}
+
+/* 推广 / 广告 */
+html:not(.wm-clean-off) [feedtype="ad"],
+html:not(.wm-clean-off) [ad-data],
+html:not(.wm-clean-off) [class*="Feed_spread"],
+html:not(.wm-clean-off) [class*="Promotion"] {
+  display: none !important;
+}
